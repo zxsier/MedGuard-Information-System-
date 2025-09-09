@@ -1,0 +1,50 @@
+﻿<Window x:Class="MedGuard.User"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Вызов Скорой Помощи" Height="500" Width="400"
+        ResizeMode="NoResize" Background="#E0F7FA">
+    <Grid Margin="0,-32,-37,-69">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="427.48"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="249*"/>
+            <ColumnDefinition Width="151*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+
+        <StackPanel Margin="10,49,56,10" Grid.ColumnSpan="2">
+            <Label Content="Фамилия:" Foreground="#00796B" Height="24" Width="408"/>
+            <TextBox x:Name="lastNameTextBox" Margin="5"/>
+            <Label Content="Имя:" Foreground="#00796B" Margin="5,10,0,0"/>
+            <TextBox x:Name="firstNameTextBox" Margin="5"/>
+            <Label Content="Пол:" Foreground="#00796B" Margin="5,10,0,0"/>
+            <ComboBox x:Name="genderComboBox" Margin="5">
+                <ComboBoxItem Content="Мужской"/>
+                <ComboBoxItem Content="Женский"/>
+            </ComboBox>
+            <Label Content="Адрес:" Foreground="#00796B" Margin="5,10,0,0"/>
+            <TextBox x:Name="addressTextBox" Margin="5"/>
+            <Label Content="Номер телефона:" Foreground="#00796B" Margin="5,10,0,0"/>
+            <TextBox x:Name="phoneNumberTextBox" Margin="5"/>
+            <Label Content="Причина вызова:" Foreground="#00796B" Margin="5,10,0,0"/>
+            <TextBox x:Name="callReasonTextBox" Margin="5"/>
+            <Button x:Name="callButton" Content="Вызвать Скорую" Margin="5,10,0,0" Click="CallButton_Click" Background="#00796B" Foreground="White"/>
+        </StackPanel>
+
+
+        <Grid Margin="0,427,0,0" Grid.RowSpan="2" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Margin="31,34,58,79" Text="Вызов скорой помощи будет отправлен в ближайшее время."/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,143 @@
+﻿<Window x:Class="MedGuard.Moderator"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Панель Модератора MedGuard" Height="600" Width="1200"
+        ResizeMode="NoResize" Background="#E0F7FA">
+    <TabControl>
+
+      
+        <TabItem Header="Пациенты" FontSize="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                
+                <StackPanel Orientation="Horizontal" Margin="10" Grid.ColumnSpan="2">
+                    <Label Content="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="patientSearchBox" Width="200" Margin="5"/>
+                    <Button x:Name="patientSearchButton" Content="Найти" Margin="5" Click="PatientSearchButton_Click"/>
+                    <Button x:Name="patientResetFilterButton" Content="Сбросить" Margin="5" Click="PatientResetFilterButton_Click"/>
+                </StackPanel>
+
+               
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid ItemsSource="{Binding}" Grid.Column="0" x:Name="patientsDataGrid" IsReadOnly="True" AutoGenerateColumns="False" Margin="10" SelectedCellsChanged="patientsDataGrid_SelectedCellsChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="*"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="*"/>
+                            <DataGridTextColumn Header="Дата рождения" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}" Width="100"/>
+                            <DataGridTextColumn Header="Пол" Binding="{Binding Gender}" Width="60"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding PhoneNumber}" Width="120"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <Label Content="Id:" Foreground="#00796B"/>
+                        <TextBox IsReadOnly="True" x:Name="patientId" Background="White"/>
+
+                        <Label Content="Имя:" Foreground="#00796B"/>
+                        <TextBox x:Name="patientFirstName" Background="White" IsReadOnly="True"/>
+
+                        <Label Content="Фамилия:" Foreground="#00796B"/>
+                        <TextBox x:Name="patientLastName" Background="White" IsReadOnly="True"/>
+
+                        <Label Content="Дата рождения:" Foreground="#00796B"/>
+                        <DatePicker x:Name="patientDateOfBirth" IsEnabled="False"/>
+
+                        <Label Content="Пол:" Foreground="#00796B"/>
+                        <ComboBox x:Name="patientGenderComboBox" IsEnabled="False">
+                            <ComboBoxItem Content="Мужской"/>
+                            <ComboBoxItem Content="Женский"/>
+                        </ComboBox>
+
+                        <Label Content="Телефон:" Foreground="#00796B"/>
+                        <TextBox x:Name="patientPhoneNumber" Background="White" IsReadOnly="True"/>
+
+                        <Label Content="Адрес:" Foreground="#00796B"/>
+                        <TextBox x:Name="patientAddress" Background="White" IsReadOnly="True"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </TabItem>
+
+      
+        <TabItem Header="Вызовы" FontSize="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                
+                <StackPanel Orientation="Horizontal" Margin="10" Grid.ColumnSpan="2">
+                    <Label Content="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="callSearchBox" Width="200" Margin="5"/>
+                    <Button x:Name="callSearchButton" Content="Найти" Margin="5" Click="CallSearchButton_Click"/>
+                    <Button x:Name="callResetFilterButton" Content="Сбросить" Margin="5" Click="CallResetFilterButton_Click"/>
+                </StackPanel>
+
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid ItemsSource="{Binding}" Grid.Column="0" x:Name="callsDataGrid" IsReadOnly="True" AutoGenerateColumns="False" Margin="10" SelectedCellsChanged="callsDataGrid_SelectedCellsChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Пациент" Binding="{Binding PatientId}" Width="*"/>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding CallDateTime, StringFormat=\{0:yyyy-MM-dd HH:mm\}}" Width="150"/>
+                            <DataGridTextColumn Header="Причина" Binding="{Binding CallReason}" Width="*"/>
+                            <DataGridTextColumn Header="Бригада" Binding="{Binding TeamId}" Width="*"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <Label Content="Id:" Foreground="#00796B"/>
+                        <TextBox IsReadOnly="True" x:Name="callId" Background="White"/>
+
+                        <Label Content="Пациент:" Foreground="#00796B"/>
+                        <ComboBox x:Name="callPatientComboBox" IsEnabled="False">
+                         
+                        </ComboBox>
+
+                        <Label Content="Дата и время:" Foreground="#00796B"/>
+                        <DatePicker x:Name="callDateTime" IsEnabled="False"/>
+
+                        <Label Content="Причина:" Foreground="#00796B"/>
+                        <TextBox x:Name="callReason" Background="White" IsReadOnly="True"/>
+
+                        <Label Content="Бригада:" Foreground="#00796B"/>
+                        <ComboBox x:Name="callTeamComboBox" IsEnabled="False">
+                           
+                        </ComboBox>
+
+                        <Label Content="Статус:" Foreground="#00796B"/>
+                        <TextBox x:Name="callStatus" Background="White" IsReadOnly="True"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>

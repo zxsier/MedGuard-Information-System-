@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="037eb1d76be1488f89a9d2cbd1aa417d" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="MedaModel.AmbulanceTeams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.Calls" Width="1.5" PointX="3" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.Hospitals" Width="1.5" PointX="1.5" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.MedicalRecords" Width="1.5" PointX="6" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.Patients" Width="1.5" PointX="0.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.Roles" Width="1.5" PointX="3.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MedaModel.Users" Width="1.5" PointX="6" PointY="8.5" IsExpanded="true" />
+        <AssociationConnector Association="MedaModel.FK__Ambulance__Hospi__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="MedaModel.FK__Calls__TeamId__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="MedaModel.FK__Calls__PatientId__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="MedaModel.FK__MedicalRe__Hospi__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="MedaModel.FK__MedicalRe__Patie__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="MedaModel.FK__Users__RoleId__38996AB5" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
